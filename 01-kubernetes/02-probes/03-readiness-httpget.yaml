@@ -11,7 +11,7 @@ spec:
         periodSeconds: 10
         failureThreshold: 5
         httpGet:
-          path: /healtz
+          path: /healthz
           port: 80
       volumeMounts:
         - name: nginx-configmap
