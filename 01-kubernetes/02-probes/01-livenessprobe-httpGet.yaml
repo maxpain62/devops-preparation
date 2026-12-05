@@ -14,5 +14,12 @@ spec:
         periodSeconds: 20
         failureThreshold: 3
         httpGet:
-          path: /
+          path: /healtz
           port: 80
+      volumeMounts:
+        - name: nginx-configmap
+          mountPath: /etc/nginx/conf.d/default.conf
+  volumes:
+    - name: nginx-configmap
+      configMap:
+        - name: nginx
