@@ -4,8 +4,8 @@ metadata:
   name: readiness-httpget
 spec:
   containers:
-    - name:
-      image:
+    - name: readiness-httpget
+      image: nginx
       readinessProbe:
         initialDelaySeconds: 30
         periodSeconds: 10
