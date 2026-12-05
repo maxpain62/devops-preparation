@@ -26,5 +26,5 @@ spec:
           subPath: default.conf
   volumes:
     - name: nginx-configmap
-      configMap
+      configMap:
         name: nginx        
