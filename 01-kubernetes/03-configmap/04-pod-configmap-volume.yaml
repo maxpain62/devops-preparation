@@ -10,6 +10,6 @@ spec:
   containers:
     - name: pod-configmap-volume
       image: nginx
-      volumeMount:
+      volumeMounts:
         - name: demo-configmap
           mountPath: /tmp/
