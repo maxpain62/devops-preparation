@@ -4,7 +4,7 @@ metadata:
   name: liveness-httpGet
 spec:
   containers:
-    - name: liveness-httpGet
+    - name: liveness-httpget
       image: nginx
       ports:
         - containerPort: 80
