@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-configmap-volume
+spec:
+  volumes:
+    - name: demo-configmap
+      configMap:
+        name: demo-configmap
+  containers:
+    - name: pod-configmap-volume
+      image: nginx
+      volumeMount:
+        - name: demo-configmap
+          mountPath: /tmp/
