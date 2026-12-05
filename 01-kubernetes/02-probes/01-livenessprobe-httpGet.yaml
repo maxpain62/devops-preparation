@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Pod
 metadata:
-  name: liveness-probe
+  name: liveness-httpGet
 spec:
   containers:
-    - name: liveness-probe
+    - name: liveness-httpGet
       image: nginx
       ports:
         - containerPort: 80
