@@ -25,7 +25,8 @@ metadata:
 spec:
   strategy:
     type: RollingUpdate
-    maxUnavailable: 1
+    rollingUpdate:
+      maxUnavailable: 1
   replicas: 5
   selector:
     matchLabels:
