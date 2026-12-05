@@ -33,7 +33,7 @@ spec:
     app: nginx
     tier: frontend
   ports:
-    - tergetPort: 80
+    - targetPort: 80
       port: 80
       nodePort: 30010
       protocol: TCP
@@ -84,7 +84,7 @@ spec:
             requests:
               cpu: "50m"
               memory: "64Mi"
-            limite:
+            limit:
               cpu: "100m"
               memory: "128Mi"
           volumeMounts:
