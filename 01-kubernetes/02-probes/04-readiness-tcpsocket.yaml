@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: readiness-tcpsocket
+spec:
+  containers:
+    - name: readiness-tcpsocket
+      image: nginx
+      readinessProbe:
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        failureThreshold: 5
+        tcpSocket:
+          port: 80
