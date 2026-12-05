@@ -9,9 +9,10 @@ spec:
     tier: frontend
     env: dev
   ports:
-    - targetPort:
-      port:
-      protocol:
+    - targetPort: 80
+      port: 80
+      protocol: TCP
+      nodePort: 30020
 ---
 apiVersion: apps/v1
 kind: Deployment
