@@ -33,9 +33,10 @@ spec:
       env: dev
   template:
     metadata:
-      app: web
-      tier: frontend
-      env: dev
+      labels:
+        app: web
+        tier: frontend
+        env: dev
     spec:
       containers:
         - name: base-app
