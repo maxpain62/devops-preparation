@@ -20,7 +20,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: base-app
-  lables:
+  labels:
     app: web
     tier: frontend
     env: dev
