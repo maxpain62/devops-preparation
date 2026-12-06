@@ -32,9 +32,10 @@ spec:
     env: dev
   template:
     metadata:
-      app: canary-web
-      tier: froentend
-      env: dev
+      labels:
+        app: canary-web
+        tier: froentend
+        env: dev
     spec:
       containers:
         - name: canary-app
