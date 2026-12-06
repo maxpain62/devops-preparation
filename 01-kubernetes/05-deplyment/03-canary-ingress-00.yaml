@@ -18,4 +18,4 @@ spec:
               service:
                 name: canary
                 port: 
-                  number: 80
+                  name: use-annotation
