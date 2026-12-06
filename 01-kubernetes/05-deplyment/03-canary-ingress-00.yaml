@@ -5,7 +5,8 @@ metadata:
   annotations:
     alb.ingress.kubernetes.io/scheme: internet-facing
     alb.ingress.kubernetes.io/target-type: ip
-    alb.ingress.kubernetes.io/actions.canary: {"type":"forward","forwardConfig":{"targetGroups":[{"serviceName":"base-app","servicePort":"80","weight":90},{"serviceName":"canary-app","servicePort":"80","weight":10}]}}
+    alb.ingress.kubernetes.io/actions.canary: |
+      {"type":"forward","forwardConfig":{"targetGroups":[{"serviceName":"base-app","servicePort":"80","weight":90},{"serviceName":"canary-app","servicePort":"80","weight":10}]}}
 spec:
   ingressClassName: alb
   rules:
