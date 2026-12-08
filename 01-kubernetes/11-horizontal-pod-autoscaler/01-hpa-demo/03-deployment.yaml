@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hpa-demo
+  labels:
+    app: demo
+    tier: frontend
+spec:
+  selector:
+    app: demo
+  template:
+    metadata:
+      labels:
+        app: demo
+        tier: frontend
+    spec:
+      tolerations:
+        - key: "internetfacing"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            labelSelector:
+              - matchExpressions:
+                  - key: tier
+                    operator: In
+                    values:
+                      - frontend
+                  - key: app
+                    operator: In
+                    values:
+                      - demo
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: disktype
+                    operator: In
+                    values:
+                      - ssd
+                      - hdd
+      containers:
+        - name: hpa-demo
+          image: nginx
+          ports:
+            containerPort: 80
+          livenessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 2
+            httpGet:
+              path: /
+              port: 80
+          readinessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreashold: 2
+            tcpSocket: 
+              port: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "50m"
+              memory: "64Mi"
