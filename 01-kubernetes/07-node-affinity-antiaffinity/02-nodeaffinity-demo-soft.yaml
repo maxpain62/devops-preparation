@@ -6,12 +6,20 @@ spec:
   affinity:
     nodeAffinity:
       preferredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-          - matchExpressions:
-              - key: disktype
-                operator: In
-                values:
-                  - ssd
+        - weight: 20
+          preference:
+          matchExpressions:
+            - key: disktype
+              operator: In
+              values:
+                - ssd
+        - weight: 10
+          preference:
+          matchExpressions:
+            - key: disktype
+              operator: In
+              values:
+                - hdd
   containers:
     - name: nodeaffinity-demo-soft
       image: nginx
