@@ -45,7 +45,7 @@ spec:
         - name: hpa-demo
           image: nginx
           ports:
-            containerPort: 80
+            - containerPort: 80
           livenessProbe:
             initialDelaySeconds: 10
             periodSeconds: 5
