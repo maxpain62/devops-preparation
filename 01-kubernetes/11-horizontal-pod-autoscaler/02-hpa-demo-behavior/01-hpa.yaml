@@ -1,5 +1,5 @@
 apiVersion: autoscaling/v2
-kind: HorizondalPodAutoscaler
+kind: HorizontalPodAutoscaler
 metadata:
   name: hpa-demo-2
 spec:
