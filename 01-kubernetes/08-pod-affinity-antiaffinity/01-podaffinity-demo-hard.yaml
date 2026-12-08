@@ -16,7 +16,7 @@ spec:
                 values:
                   - backend
                   - db
-            
+          topologyKey: "kubernetes.io/hostname"
   containers:
     - name: podaffinity-demo-hard
       image: pause
@@ -38,6 +38,7 @@ spec:
                 operator: In
                 values:
                   - frontend
+          topologyKey: "kubernetes.io/hostname"        
   containers:
     - name: podaffinity-demo-hard-2
       image: pause
