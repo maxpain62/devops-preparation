@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nodename-demo
+spec:
+  nodeName: ip-172-31-47-83.ap-south-1.compute.internal
+  containers:
+    - name: nodename-demo
+      image: nginx
+      linenessProbe:
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        failureThreshold: 2
+        httpGet:
+          path: /
+          port: 80
+      readinessProbe:
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        failureThreshold: 2
+        tcpSocket: 
+          port: 80
+      resources:
+        requests: 
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          cpu: "50m"
+          memory: "64Mi"
