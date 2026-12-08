@@ -9,7 +9,7 @@ spec:
         nodeSelectorTerms:
           - matchExpressions:
               - key: disktype
-                operatos: in
+                operator: in
                 values:
                   - hdd
   containers:
