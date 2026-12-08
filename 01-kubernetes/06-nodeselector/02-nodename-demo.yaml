@@ -7,7 +7,7 @@ spec:
   containers:
     - name: nodename-demo
       image: nginx
-      linenessProbe:
+      livenessProbe:
         initialDelaySeconds: 10
         periodSeconds: 5
         failureThreshold: 2
