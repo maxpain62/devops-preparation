@@ -20,7 +20,6 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
-      topologyKey:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
