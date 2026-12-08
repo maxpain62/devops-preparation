@@ -6,5 +6,5 @@ spec:
   capacity: 
     storage: 5Gi
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce
   storageClassName: gp2
