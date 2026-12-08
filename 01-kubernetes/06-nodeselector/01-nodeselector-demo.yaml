@@ -4,7 +4,7 @@ metadata:
   name: nodeselector-demo
 spec:
   nodeSelector:
-    diskType: ssd
+    disktype: ssd
   containers:
     - name: nodeselector-demo
       image: nginx
