@@ -20,7 +20,7 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
-      affinity:
+      topologyKey:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
@@ -33,7 +33,7 @@ spec:
                     operator: In
                     values:
                       - demo
-              topology: kubernetes.io/hostname
+              topologyKey: kubernetes.io/hostname
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
