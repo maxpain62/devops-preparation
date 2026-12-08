@@ -16,6 +16,8 @@ spec:
         app: demo2
         tier: frontend2
     spec:
+      tolerations:
+        - operator: Exists
       containers:
         - name: hpa-demo-2
           image: httpd
