@@ -35,9 +35,10 @@ spec:
         - labelSelector:
             matchExpressions:
               - key: app
-                operator: In
+                operator: NotIn
                 values:
-                  - frontend
+                  - backend
+                  - db
           topologyKey: topology.kubernetes.io/zone      
   containers:
     - name: podaffinity-demo-hard-2
