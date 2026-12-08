@@ -16,6 +16,10 @@ spec:
                 values:
                   - backend
                   - db
+              - key: app
+                operator: NotIn
+                values:
+                  - frontend            
           topologyKey: topology.kubernetes.io/zone
   containers:
     - name: podaffinity-demo-hard
