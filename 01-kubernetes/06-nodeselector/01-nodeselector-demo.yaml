@@ -15,7 +15,7 @@ spec:
         initialDepaySeconds: 10
         periodSeconds: 5
         failureThreshold: 2
-        tcpSocker:
+        tcpSocket:
           port: 80
       readinessProbe:
         initialDelaySeconds: 10
