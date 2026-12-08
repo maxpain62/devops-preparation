@@ -12,10 +12,11 @@ spec:
         - labelSelector:
             matchExpressions:
               - key: app
-                operator: in
+                operator: In
                 values:
                   - backend
                   - db
+            
   containers:
     - name: podaffinity-demo-hard
       image: pause
@@ -34,7 +35,7 @@ spec:
         - labelSelector:
             matchExpressions:
               - key: app
-                operator: in
+                operator: In
                 values:
                   - frontend
   containers:
