@@ -3,6 +3,8 @@ kind: Pod
 metadata:
   name: debug
 spec:
+  tolerations:
+    - operator: Exists
   containers: 
     - name: debug
       image: curlimages/curl
