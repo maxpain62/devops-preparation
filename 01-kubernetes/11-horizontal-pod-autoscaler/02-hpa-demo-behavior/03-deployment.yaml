@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hpa-demo-2
+  labels:
+    app: demo2
+    tier: frontend2
+spec:
+  selector:
+    matchLabels:
+      app: demo2
+      tier: frontend2
+  template:
+    metadata:
+      labels:
+        app: demo2
+        tier: frontend2
+    spec:
+      containers:
+        - name: hpa-demo-2
+          image: httpd
+          ports:
+            - containerPort: 80
+          livenessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 2
+            tcpSocket:
+              port: 80
+          readinessProbe:
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 2
+            tcpSocket:
+              port: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "50m"
+              memory: "64Mi"
