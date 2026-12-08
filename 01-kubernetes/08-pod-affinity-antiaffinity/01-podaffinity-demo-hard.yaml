@@ -19,7 +19,7 @@ spec:
           topologyKey: topology.kubernetes.io/zone
   containers:
     - name: podaffinity-demo-hard
-      image: pause
+      image: registry.k8s.io/pause:3.8
 ---
 apiVersion: v1
 kind: Pod
@@ -42,4 +42,4 @@ spec:
           topologyKey: topology.kubernetes.io/zone      
   containers:
     - name: podaffinity-demo-hard-2
-      image: pause
+      image: registry.k8s.io/pause:3.8
