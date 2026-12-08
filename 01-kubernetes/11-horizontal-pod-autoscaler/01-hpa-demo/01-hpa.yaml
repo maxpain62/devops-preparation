@@ -13,6 +13,6 @@ spec:
     - type: Resource
       resource:
         name: cpu
-        terget: 
+        target: 
           type: Utilization
           averageUtilization: 75
