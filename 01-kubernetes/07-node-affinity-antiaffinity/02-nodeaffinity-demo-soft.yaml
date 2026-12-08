@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nodeaffinity-demo-soft
+spec:
+  affinity:
+    nodeAffinity:
+      prefferedDuringSchedulingIgnoreDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: disktype
+                operator: In
+                values:
+                  - ssd
+  containers:
+    - name: nodeaffinity-demo-soft
+      image: nginx
+      ports:
+        - containerPort: 80
+          protocol: TCP
+      livenessProbe:
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        failureThreshold: 2
+        httpGet:
+          path: /
+          port: 80
+      readinessProbe:
+        initialDelaySeconds: 10
+        periodSeconds: 5
+        failureThreshold: 2
+        tcpSocket:
+          port: 80
+      resources: 
+        requests:
+          cpu: "25m"
+          memory: "32Mi"
+        limits:
+          cpu: "25m"
+          memory: "32Mi"              
