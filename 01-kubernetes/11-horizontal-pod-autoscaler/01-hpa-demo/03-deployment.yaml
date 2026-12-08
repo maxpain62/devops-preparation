@@ -33,6 +33,7 @@ spec:
                     operator: In
                     values:
                       - demo
+              topology: kubernetes.io/hostname
         nodeAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
