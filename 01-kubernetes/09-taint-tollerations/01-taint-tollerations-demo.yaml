@@ -3,7 +3,7 @@ kind: Pod
 metadata:
   name: taint-tollerations-demo
 spec:
-  tollerations:
+  tolerations:
     - key: "hw"
       operator: "Equal"
       value: "lowpower"
