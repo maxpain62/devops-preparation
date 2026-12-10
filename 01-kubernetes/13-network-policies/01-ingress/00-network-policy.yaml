@@ -10,9 +10,9 @@ spec:
       tier: frontend
   ingress:
     - from:
-        podSelector:
-          matchLabels:
-            role: client1
-        namespaceSelector:
-          matchLabels:
-            kubernetes.io/metadata.name: client
+        - podSelector:
+            matchLabels:
+              role: client1
+          namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: client
