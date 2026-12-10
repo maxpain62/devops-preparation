@@ -4,6 +4,15 @@ metadata:
   name: nginxaccess
   namespace: server
 spec:
-  podSelector: {}
-  policyTypes:
-    - Ingress
+  podSelector: 
+    matchLabels:
+      app: web
+      tier: frontend
+  Ingress:
+    - from:
+        podSelector:
+          matchLabels:
+            role: client1
+        namespaceSelector:
+          matchLabels:
+            kubernetes.io/metadata.name: client
