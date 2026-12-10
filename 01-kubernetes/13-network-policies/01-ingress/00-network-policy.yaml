@@ -3,9 +3,6 @@ kind: NetworkPolicy
 metadata:
   name: nginxaccess
 spec:
-  podSelector:
-    matchLabels:
-      app: web
-      tier: frontend
+  podSelector: {}
   policyTypes:
     - Ingress
