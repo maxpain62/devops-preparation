@@ -2,6 +2,7 @@ apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: nginxaccess
+  namespace: server
 spec:
   podSelector: {}
   policyTypes:
