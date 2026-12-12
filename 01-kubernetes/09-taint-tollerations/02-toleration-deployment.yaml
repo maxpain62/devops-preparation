@@ -17,10 +17,10 @@ spec:
         tier: frontend
     spec:
       tolerations:
-        - key: app
-          operator: Equal
-          value: true
-          effect: NoSchedule
+        - key: "app"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
