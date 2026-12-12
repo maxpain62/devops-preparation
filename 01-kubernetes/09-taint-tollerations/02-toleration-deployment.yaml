@@ -28,8 +28,11 @@ spec:
         fsGroup: 101
       containers:
         - name: nginx
-          image: nginx
+          image: nginxinc/nginx-unprivileged:1.27-alpine
           securityContext:
+            runAsUser: 101
+            runAsGroup: 101
+            fsGroup: 101
             allowPrivilegeEscalation: false
             runAsNonRoot: true
             capabilities:
